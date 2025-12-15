@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego tres en raya</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+
+        #contenedor { display: flex; gap: 40px; margin-top: 30px; }
+
+        #info { width: 220px; }
+
+        #tablero {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 5px;
+        }
+
+        .casilla {
+            width: 120px;
+            height: 120px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f3f3f3;
+            cursor: pointer;
+        }
+
+        .casilla img { width: 80px; }
+
+        /* Tablero deshabilitado */
+        .deshabilitado {
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Ganador vistoso */
+        #ganadorNombre {
+            font-weight: bold;
+            color: green;
+            animation: parpadeo 0.8s infinite alternate;
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Juego tres en raya</h1>
+
+<h2 id="ganador">Ganador: <span id="ganadorNombre"></span></h2>
+
+<div id="contenedor">
+
+    <div id="info">
+        <p><strong>Jugador 1:</strong> X</p>
+        <input type="text" id="nombreJ1" placeholder="Nombre jugador 1"><br><br>
+
+        <p><strong>Jugador 2:</strong> O</p>
+        <input type="text" id="nombreJ2" placeholder="Nombre jugador 2"><br><br>
+
+        <button id="btnIniciar">Iniciar juego</button>
+
+        <p><strong>Turno de: </strong><span id="turnoActual">---</span></p>
+    </div>
+
+    <div id="tablero" class="deshabilitado"></div>
+</div>
+
+<button id="btnReiniciar" style="margin-top: 30px;">Reiniciar juego</button>
+
+<script src="app.js"></script>
+</body>
+</html>
